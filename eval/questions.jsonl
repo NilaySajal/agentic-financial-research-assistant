@@ -1,0 +1,15 @@
+{"ticker": "AAPL", "question": "What are the main risks to Apple's gross margin, and how did gross margin change in the latest fiscal year?"}
+{"ticker": "MSFT", "question": "How fast is Microsoft's Intelligent Cloud segment growing, and what risks does Microsoft disclose about AI infrastructure spending?"}
+{"ticker": "NVDA", "question": "How dependent is NVIDIA on data center revenue, and what supply-chain constraints does it disclose?"}
+{"ticker": "AMZN", "question": "How did AWS operating income change, and what competitive risks does Amazon highlight for AWS?"}
+{"ticker": "GOOGL", "question": "What share of Alphabet's revenue comes from advertising, and what regulatory risks could affect it?"}
+{"ticker": "META", "question": "How did Meta's capital expenditures change, and what does management say is driving them?"}
+{"ticker": "TSLA", "question": "What happened to Tesla's automotive gross margin, and what pricing or demand risks does it disclose?"}
+{"ticker": "JPM", "question": "How did JPMorgan's net interest income change, and what credit risks does it highlight?"}
+{"ticker": "BAC", "question": "What are Bank of America's main interest rate risks, and how did deposits change?"}
+{"ticker": "JNJ", "question": "What litigation risks does Johnson & Johnson disclose, and how did its Innovative Medicine segment perform?"}
+{"ticker": "PFE", "question": "How has the decline in COVID-19 product sales affected Pfizer's revenue, and what patent expiration risks does it face?"}
+{"ticker": "XOM", "question": "How sensitive are Exxon Mobil's earnings to oil and gas prices, and what climate-related risks does it disclose?"}
+{"ticker": "WMT", "question": "How did Walmart's e-commerce sales grow, and what margin pressures does management describe?"}
+{"ticker": "KO", "question": "What currency and commodity risks does Coca-Cola disclose, and how did organic revenue change?"}
+{"ticker": "BA", "question": "What production and quality issues does Boeing disclose for commercial airplanes, and how did they affect results?", "include_news": true}

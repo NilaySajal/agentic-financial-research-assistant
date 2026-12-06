@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentic-financial-research-assistant"
+version = "0.1.0"
+description = "Multi-agent financial research on SEC filings and news: LangGraph agents, custom MCP servers, ChromaDB retrieval, Claude, and NLI-verified citations."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Nilay Patel" }]
+dependencies = [
+    "mcp>=2.3,<3",
+    "langgraph>=1.0",
+    "langchain-core>=1.0",
+    "langchain-anthropic>=1.0",
+    "chromadb>=1.0",
+    "sentence-transformers>=3.0",
+    "numpy>=1.26",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "anyio>=4.4",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "streamlit>=1.50",
+    "requests>=2.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
+
+[project.scripts]
+finresearch = "finresearch.cli:main"
+finresearch-sec-mcp = "finresearch.mcp_servers.sec_edgar_server:main"
+finresearch-news-mcp = "finresearch.mcp_servers.market_news_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/finresearch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E501"]
