@@ -64,3 +64,10 @@ def test_company_news_dedupes_and_filters_by_date(fetcher):
 
 def test_malformed_feed_returns_empty():
     assert parse_rss(b"<rss><channel><item>") == []
+
+
+def test_non_https_urls_are_refused(tmp_path):
+    fetcher = HttpFetcher("a b@c.com", tmp_path)
+    for url in ("file:///etc/passwd", "http://example.com", "ftp://example.com/x"):
+        with pytest.raises(FetchError, match="non-HTTPS"):
+            fetcher.get(url)

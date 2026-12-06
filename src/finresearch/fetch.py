@@ -11,6 +11,7 @@ import hashlib
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -94,12 +95,15 @@ class HttpFetcher:
             self._last_request = time.monotonic()
 
     def _download(self, url: str) -> bytes:
-        request = urllib.request.Request(url, headers={"User-Agent": self.user_agent, "Accept": "*/*"})
+        if urllib.parse.urlsplit(url).scheme != "https":
+            raise FetchError(f"Refusing non-HTTPS URL: {url}")
+        # Scheme is checked above, so file:// and custom schemes can never be opened.
+        request = urllib.request.Request(url, headers={"User-Agent": self.user_agent, "Accept": "*/*"})  # noqa: S310
         last_error: Exception | None = None
         for attempt in range(self.max_retries + 1):
             self._throttle()
             try:
-                with urllib.request.urlopen(request, timeout=self.timeout) as response:  # noqa: S310 - fixed https hosts
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:  # noqa: S310 - https only (checked above)
                     return response.read()
             except urllib.error.HTTPError as exc:
                 last_error = exc
